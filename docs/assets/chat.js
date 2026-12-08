@@ -20,10 +20,19 @@
     rate: 'You’ve sent too many messages. Please try again later.',
   };
   const storageKey = 'pixel-lab-chat-v1';
+  const collapsedKey = 'pixel-lab-chat-collapsed';
+  const invitation = lang === 'bg' ? {
+    question: 'Имате въпрос?', prompt: 'Попитайте асистента на Пиксел Лаб',
+    chat: 'Пишете ни', voice: 'Говорете с мен', compact: 'Попитайте', collapse: 'Свийте поканата за чат',
+  } : {
+    question: 'Have a question?', prompt: 'Ask the Pixel Lab assistant',
+    chat: 'Chat with us', voice: 'Talk to me', compact: 'Ask', collapse: 'Collapse chat invitation',
+  };
   const maxMessages = 20;
   const maxChars = 1000;
   const paths = {
     chat: 'M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.1A7.5 7.5 0 1 1 20 11.5Z M9 11.5h7',
+    mic: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V5Z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4m-3 0h6',
     close: 'm6 6 12 12M18 6 6 18',
     send: 'M12 19V5m-6 6 6-6 6 6',
   };
@@ -91,10 +100,42 @@
   root.hidden = true;
   stylesheet.addEventListener('load', () => { root.hidden = false; }, { once: true });
 
-  const launcher = button('pl-chat-launcher', ui.open, 'chat');
-  launcher.setAttribute('aria-haspopup', 'dialog');
-  launcher.setAttribute('aria-controls', 'pl-chat-panel');
-  launcher.setAttribute('aria-expanded', 'false');
+  const launcher = element('div', 'pl-chat-launcher');
+  const launcherContent = element('div', 'pl-chat-launcher-content');
+  const card = element('div', 'pl-chat-card');
+  const cardOpen = element('button', 'pl-chat-card-open');
+  cardOpen.type = 'button';
+  const cardMark = element('span', 'pl-chat-card-mark');
+  cardMark.append(icon('chat'));
+  const cardCopy = element('span', 'pl-chat-card-copy');
+  const chatPill = element('span', 'pl-chat-pill');
+  chatPill.append(icon('chat'), invitation.chat);
+  cardCopy.append(
+    element('strong', 'pl-chat-question', invitation.question),
+    element('span', 'pl-chat-prompt', invitation.prompt),
+    chatPill,
+  );
+  cardOpen.append(cardMark, cardCopy);
+  const collapse = button('pl-chat-collapse', invitation.collapse, 'close');
+  const voice = button('pl-chat-pill pl-chat-voice', invitation.voice, 'mic');
+  voice.append(invitation.voice);
+  voice.hidden = script.dataset.voice !== '1';
+  card.append(cardOpen, collapse, voice);
+  const compact = button('pl-chat-pill pl-chat-compact', invitation.compact, 'chat');
+  compact.append(invitation.compact);
+  launcherContent.append(card, compact);
+  launcher.append(launcherContent);
+  try {
+    launcher.classList.toggle('is-collapsed', sessionStorage.getItem(collapsedKey) === '1');
+  } catch (error) {
+    console.debug('Pixel Lab chat could not read launcher preference', error.name);
+  }
+  const openButtons = [cardOpen, compact, voice];
+  for (const opener of openButtons) {
+    opener.setAttribute('aria-haspopup', 'dialog');
+    opener.setAttribute('aria-controls', 'pl-chat-panel');
+    opener.setAttribute('aria-expanded', 'false');
+  }
   const dialog = element('dialog', 'pl-chat-panel');
   dialog.id = 'pl-chat-panel';
   dialog.setAttribute('aria-labelledby', 'pl-chat-title');
@@ -150,16 +191,32 @@
   appendMessage({ role: 'model', text: ui.greeting });
   history.forEach(appendMessage);
 
-  launcher.addEventListener('click', () => {
-    dialog.showModal();
-    launcher.setAttribute('aria-expanded', 'true');
-    input.focus();
-    log.scrollTop = log.scrollHeight;
+  collapse.addEventListener('click', () => {
+    launcher.classList.add('is-collapsed');
+    try {
+      sessionStorage.setItem(collapsedKey, '1');
+    } catch (error) {
+      console.debug('Pixel Lab chat could not save launcher preference', error.name);
+    }
+    compact.focus();
   });
+  let activeOpener;
+  for (const opener of openButtons) {
+    opener.addEventListener('click', () => {
+      activeOpener = opener;
+      dialog.showModal();
+      launcherContent.hidden = true;
+      opener.setAttribute('aria-expanded', 'true');
+      input.focus();
+      log.scrollTop = log.scrollHeight;
+    });
+  }
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus();
+    launcherContent.hidden = false;
+    activeOpener.setAttribute('aria-expanded', 'false');
+    const visibleOpener = compact.getClientRects().length ? compact : cardOpen;
+    (activeOpener.getClientRects().length ? activeOpener : visibleOpener).focus();
   });
   input.addEventListener('input', () => {
     send.disabled = pending || !input.value.trim();
