@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { APPS } from './src/apps/index.mjs';
 import { LINGBOLT_LANGS } from './src/i18n/langs.mjs';
@@ -7,7 +7,7 @@ import { COMPANY, DOMAIN, LANGS, STRINGS, SUPPORT_EMAIL } from './src/site.mjs';
 import { restorantiBody, restorantiText } from './src/restoranti.mjs';
 import { teamsBody, teamsText } from './src/teams.mjs';
 import { USES, useBody, useLinks, useTranslated } from './src/uses.mjs';
-import { LEGAL_PATH, href, imeto, aboutBand, appBody, homeBody, legalBody, page, supportBody } from './src/template.mjs';
+import { CHAT_SCRIPT, LEGAL_PATH, href, imeto, aboutBand, appBody, homeBody, legalBody, page, supportBody } from './src/template.mjs';
 
 /**
  * Генерира сайта в docs/ (GitHub Pages сервира тази папка).
@@ -76,7 +76,13 @@ await writeFile(join(OUT, '.nojekyll'), '');
 await cp(join('src', 'assets'), join(OUT, 'assets'), { recursive: true });
 // Ръчно правени страници, които build-ът не генерира (напр. /glagoli/get/ — линкът от рекламата на Глаголи,
 // f1720ab). Стоят в src/static/ и се копират както са — иначе rm на docs/ по-горе ги трие (намерено 11.11.2026).
-await cp(join('src', 'static'), OUT, { recursive: true });
+const STATIC = join('src', 'static');
+await cp(STATIC, OUT, { recursive: true });
+for (const file of await readdir(STATIC, { recursive: true })) {
+  if (!file.endsWith('.html')) continue;
+  const html = await readFile(join(STATIC, file), 'utf-8');
+  await writeFile(join(OUT, file), html.replace('</body>', `${CHAT_SCRIPT}\n</body>`));
+}
 // IndexNow (Bing, Yandex…): ключът е публичен по замисъл — файлът доказва, че сайтът е наш.
 // Пинг след качване: python tools/indexnow.py
 export const INDEXNOW_KEY = 'ce9627f068b626b12c972aaa0735b430';
@@ -181,6 +187,7 @@ a{display:inline-block;margin:8px;padding:12px 20px;border-radius:10px;backgroun
 <p><a href="${sroko.appStore}">App Store</a><a href="${sroko.playStore}">Google Play</a></p>
 <p><a href="https://${DOMAIN}/sroko/" style="background:none;color:#2756FF">pixellabsoft.com/sroko</a></p>
 </noscript>
+${CHAT_SCRIPT}
 </body></html>
 `);
 

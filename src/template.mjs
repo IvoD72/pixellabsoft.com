@@ -20,6 +20,7 @@ import { LINGBOLT_LANGS, RTL } from './i18n/langs.mjs';
  */
 
 export const FONTS = 'https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Caveat:wght@500&display=swap';
+export const CHAT_SCRIPT = '<script defer src="/assets/chat.js" data-api="https://pixel-lab-chat-73339647229.europe-west1.run.app"></script>';
 
 export const CSS = `
 :root {
@@ -556,6 +557,7 @@ ${after}<footer><div class="wrap">
   t.addEventListener('click', () => scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }));
 })();
 </script>
+${CHAT_SCRIPT}
 </body>
 </html>
 `;
