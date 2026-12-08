@@ -51,7 +51,8 @@
   }
 
   // Our original logo mark (cut from the 1254 px master in Logo/), shown small so it stays sharp.
-  const logoUrl = new URL('pixo-logo.png', script.src).href;
+  // Client sites show their own logo (data-logo); our Pixo mark is the default on our site.
+  const logoUrl = script.dataset.logo ? new URL(script.dataset.logo, location.href).href : new URL('pixo-logo.png', script.src).href;
 
   function logo() {
     const img = element('img', 'pl-chat-logo');
