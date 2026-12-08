@@ -81,6 +81,7 @@ await cp(STATIC, OUT, { recursive: true });
 for (const file of await readdir(STATIC, { recursive: true })) {
   if (!file.endsWith('.html')) continue;
   const html = await readFile(join(STATIC, file), 'utf-8');
+  if (html.includes('/assets/chat.js')) continue;
   await writeFile(join(OUT, file), html.replace('</body>', `${CHAT_SCRIPT}\n</body>`));
 }
 // IndexNow (Bing, Yandex…): ключът е публичен по замисъл — файлът доказва, че сайтът е наш.

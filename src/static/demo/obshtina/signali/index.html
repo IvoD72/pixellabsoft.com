@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Сигнали и заявки — Община Примерно</title>
+  <link rel="stylesheet" href="/demo/obshtina/municipality.css">
+  <script defer src="/assets/chat.js" data-api="https://pixel-lab-chat-73339647229.europe-west1.run.app" data-site="demo-obshtina" data-owner="Община Примерно"></script>
+</head>
+<body>
+  <div class="demo"><div class="wrap">Демонстрационен сайт на измислена община — показва асистента Pixo от <a href="https://pixellabsoft.com/">Пиксел Лаб</a></div></div>
+  <header class="masthead">
+    <div class="wrap"><a class="brand" href="/demo/obshtina/"><svg viewBox="0 0 48 52" aria-hidden="true"><path fill="#155549" d="M24 1 46 8v17c0 12-9 21-22 26C11 46 2 37 2 25V8z"/><path fill="none" stroke="#fff" stroke-width="2.5" d="m11 27 13-13 13 13M15 34l9-9 9 9"/><path stroke="#dce8a8" stroke-width="2.5" d="M20 39h8"/></svg><span>Община Примерно</span></a></div>
+    <nav aria-label="Основна навигация"><div class="wrap nav-links">
+      <a href="/demo/obshtina/">Начало</a>
+      <a href="/demo/obshtina/adresna-registraciya/">Адресна регистрация</a>
+      <a href="/demo/obshtina/udostovereniya/">Удостоверения</a>
+      <a href="/demo/obshtina/danaci/">Данъци и такси</a>
+      <a href="/demo/obshtina/stroitelstvo/">Строителство</a>
+      <a href="/demo/obshtina/signali/" aria-current="page">Сигнали</a>
+      <a href="/demo/obshtina/socialni/">Социални услуги</a>
+      <a href="/demo/obshtina/kontakti/">Контакти</a>
+    </div></nav>
+  </header>
+  <main>
+  <div class="page-heading"><div class="wrap"><a class="back" href="/demo/obshtina/">Към началото</a><h1>Сигнали и заявки</h1></div></div>
+  <div class="wrap page-grid"><article class="content">
+    <h2>За какво можете да подадете сигнал</h2><ul><li>Дупки</li><li>Улично осветление</li><li>Неизвозени отпадъци</li><li>Паднали дървета</li></ul>
+    <h2>Начини за подаване</h2><p>По телефона на ЦАО, на имейл <a href="mailto:signali@primerno.example">signali@primerno.example</a> или с формата на тази страница.</p><p>Всеки сигнал получава входящ номер и се обработва до 14 дни.</p><p class="notice">Спешни случаи, опасни за живота, се подават на 112.</p>
+    <h2>Форма за сигнал</h2><form id="signal-form"><p>Демонстрационна форма за преглед на сигнала.</p><label for="signal">Описание на сигнала</label><textarea id="signal" rows="4" required></textarea><button type="submit">Преглед на сигнала</button><output id="signal-preview" for="signal" aria-live="polite"></output></form>
+  </article><aside class="sidebar"><h2>Център за административно обслужване</h2><p>пл. „Централен“ 1<br>0800 000 00 (демо)<br><a href="mailto:cao@primerno.example">cao@primerno.example</a></p><a href="/demo/obshtina/kontakti/">Контакти и приемно време</a></aside></div>
+  </main>
+  <footer><div class="wrap"><strong>Община Примерно</strong><a href="/demo/obshtina/kontakti/">Контакти</a></div></footer>
+  <script>
+    const signalForm = document.querySelector('#signal-form');
+    signalForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.querySelector('#signal-preview').textContent =
+        'Преглед: ' + document.querySelector('#signal').value.trim();
+    });
+  </script>
+</body>
+</html>

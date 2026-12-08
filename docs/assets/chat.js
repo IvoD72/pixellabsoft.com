@@ -1,11 +1,14 @@
 (() => {
   const script = document.currentScript;
   const api = script?.dataset.api?.trim();
+  const site = script?.dataset.site?.trim() || 'pixellab';
+  // Client sites name themselves (data-owner="Община Примерно"); the default is our own site.
+  const owner = script?.dataset.owner?.trim();
   if (!api) return;
 
   const lang = document.documentElement.lang.toLowerCase().split('-')[0];
   const ui = lang === 'bg' ? {
-    title: 'AI асистент на Пиксел Лаб', close: 'Затворете чата',
+    title: 'AI асистент на ' + (owner || 'Пиксел\u00a0Лаб'), close: 'Затворете чата',
     greeting: 'Здравейте, аз съм Pixo.', welcome: 'С какво мога да помогна?',
     voice: 'Диктувайте съобщение', stopVoice: 'Спрете диктовката',
     voiceError: 'Диктовката е недостъпна. Можете да напишете въпроса си.',
@@ -14,7 +17,7 @@
     error: 'Съобщението не беше изпратено. Опитайте отново или пишете на support@pixellabsoft.com.',
     rate: 'Изпратихте твърде много съобщения. Моля, опитайте по-късно.',
   } : {
-    title: 'Pixel Lab AI assistant', close: 'Close chat',
+    title: (owner || 'Pixel Lab') + ' AI assistant', close: 'Close chat',
     greeting: 'Hello, I’m Pixo.', welcome: 'How can I help?',
     voice: 'Dictate a message', stopVoice: 'Stop dictation',
     voiceError: 'Dictation is unavailable. You can type your question.',
@@ -23,13 +26,13 @@
     error: 'Your message could not be sent. Please try again or email support@pixellabsoft.com.',
     rate: 'You’ve sent too many messages. Please try again later.',
   };
-  const storageKey = 'pixel-lab-chat-v1';
+  const storageKey = 'pixel-lab-chat-v1' + (site === 'pixellab' ? '' : '-' + site);
   const collapsedKey = 'pixel-lab-chat-collapsed';
   const invitation = lang === 'bg' ? {
-    question: 'Имате въпрос?', prompt: 'Попитайте Pixo, асистента на Пиксел Лаб',
+    question: 'Имате въпрос?', prompt: 'Попитайте Pixo, асистента на ' + (owner || 'Пиксел Лаб'),
     chat: 'Пишете ни', compact: 'Попитайте Pixo', collapse: 'Свийте поканата за чат',
   } : {
-    question: 'Have a question?', prompt: 'Ask Pixo, the Pixel Lab assistant',
+    question: 'Have a question?', prompt: 'Ask Pixo, the ' + (owner || 'Pixel Lab') + ' assistant',
     chat: 'Chat with us', compact: 'Ask Pixo', collapse: 'Collapse chat invitation',
   };
   const maxMessages = 20;
@@ -328,7 +331,7 @@
       const response = await fetch(api.replace(/\/+$/, '') + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages, page: location.pathname, lang: lang || 'bg' }),
+        body: JSON.stringify({ messages, page: location.pathname, lang: lang || 'bg', site }),
         signal: AbortSignal.timeout(60000),
       });
       if (response.status === 429) errorMessage = ui.rate;
