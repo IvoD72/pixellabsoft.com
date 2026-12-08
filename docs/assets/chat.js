@@ -5,33 +5,36 @@
 
   const lang = document.documentElement.lang.toLowerCase().split('-')[0];
   const ui = lang === 'bg' ? {
-    title: 'Асистент на Пиксел Лаб', open: 'Отворете чата', close: 'Затворете чата',
-    greeting: 'Здравейте! Какво бихте искали да научите за Пиксел Лаб или нашите приложения?',
+    title: 'AI асистент на Пиксел Лаб', close: 'Затворете чата',
+    greeting: 'Здравейте, аз съм Pixo.', welcome: 'С какво мога да помогна?',
+    voice: 'Диктувайте съобщение', stopVoice: 'Спрете диктовката',
+    voiceError: 'Диктовката е недостъпна. Можете да напишете въпроса си.',
     message: 'Вашият въпрос', send: 'Изпратете', log: 'Разговор', you: 'Вие',
-    typing: 'Асистентът пише…', note: 'Асистентът използва ИИ и може да греши.',
+    typing: 'Pixo пише…', note: 'Pixo използва ИИ и може да греши.',
     error: 'Съобщението не беше изпратено. Опитайте отново или пишете на support@pixellabsoft.com.',
     rate: 'Изпратихте твърде много съобщения. Моля, опитайте по-късно.',
   } : {
-    title: 'Pixel Lab assistant', open: 'Open chat', close: 'Close chat',
-    greeting: 'Hello! What would you like to know about Pixel Lab or our apps?',
+    title: 'Pixel Lab AI assistant', close: 'Close chat',
+    greeting: 'Hello, I’m Pixo.', welcome: 'How can I help?',
+    voice: 'Dictate a message', stopVoice: 'Stop dictation',
+    voiceError: 'Dictation is unavailable. You can type your question.',
     message: 'Your question', send: 'Send', log: 'Conversation', you: 'You',
-    typing: 'The assistant is typing…', note: 'This assistant uses AI and can make mistakes.',
+    typing: 'Pixo is typing…', note: 'Pixo uses AI and can make mistakes.',
     error: 'Your message could not be sent. Please try again or email support@pixellabsoft.com.',
     rate: 'You’ve sent too many messages. Please try again later.',
   };
   const storageKey = 'pixel-lab-chat-v1';
   const collapsedKey = 'pixel-lab-chat-collapsed';
   const invitation = lang === 'bg' ? {
-    question: 'Имате въпрос?', prompt: 'Попитайте асистента на Пиксел Лаб',
-    chat: 'Пишете ни', voice: 'Говорете с мен', compact: 'Попитайте', collapse: 'Свийте поканата за чат',
+    question: 'Имате въпрос?', prompt: 'Попитайте Pixo, асистента на Пиксел Лаб',
+    chat: 'Пишете ни', compact: 'Попитайте Pixo', collapse: 'Свийте поканата за чат',
   } : {
-    question: 'Have a question?', prompt: 'Ask the Pixel Lab assistant',
-    chat: 'Chat with us', voice: 'Talk to me', compact: 'Ask', collapse: 'Collapse chat invitation',
+    question: 'Have a question?', prompt: 'Ask Pixo, the Pixel Lab assistant',
+    chat: 'Chat with us', compact: 'Ask Pixo', collapse: 'Collapse chat invitation',
   };
   const maxMessages = 20;
   const maxChars = 1000;
   const paths = {
-    chat: 'M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.1A7.5 7.5 0 1 1 20 11.5Z M9 11.5h7',
     mic: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V5Z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4m-3 0h6',
     close: 'm6 6 12 12M18 6 6 18',
     send: 'M12 19V5m-6 6 6-6 6 6',
@@ -42,6 +45,18 @@
     if (className) node.className = className;
     if (label) node.textContent = label;
     return node;
+  }
+
+  // Our original logo mark (cut from the 1254 px master in Logo/), shown small so it stays sharp.
+  const logoUrl = new URL('pixo-logo.png', script.src).href;
+
+  function logo() {
+    const img = element('img', 'pl-chat-logo');
+    img.src = logoUrl;
+    img.alt = '';
+    img.decoding = 'async';
+    img.setAttribute('aria-hidden', 'true');
+    return img;
   }
 
   function icon(name) {
@@ -60,7 +75,7 @@
     node.type = type;
     node.setAttribute('aria-label', label);
     node.title = label;
-    node.append(icon(glyph));
+    if (glyph) node.append(icon(glyph));
     return node;
   }
 
@@ -106,10 +121,10 @@
   const cardOpen = element('button', 'pl-chat-card-open');
   cardOpen.type = 'button';
   const cardMark = element('span', 'pl-chat-card-mark');
-  cardMark.append(icon('chat'));
+  cardMark.append(logo());
   const cardCopy = element('span', 'pl-chat-card-copy');
   const chatPill = element('span', 'pl-chat-pill');
-  chatPill.append(icon('chat'), invitation.chat);
+  chatPill.textContent = invitation.chat;
   cardCopy.append(
     element('strong', 'pl-chat-question', invitation.question),
     element('span', 'pl-chat-prompt', invitation.prompt),
@@ -117,12 +132,9 @@
   );
   cardOpen.append(cardMark, cardCopy);
   const collapse = button('pl-chat-collapse', invitation.collapse, 'close');
-  const voice = button('pl-chat-pill pl-chat-voice', invitation.voice, 'mic');
-  voice.append(invitation.voice);
-  voice.hidden = script.dataset.voice !== '1';
-  card.append(cardOpen, collapse, voice);
-  const compact = button('pl-chat-pill pl-chat-compact', invitation.compact, 'chat');
-  compact.append(invitation.compact);
+  card.append(cardOpen, collapse);
+  const compact = button('pl-chat-pill pl-chat-compact', invitation.compact);
+  compact.append(logo(), invitation.compact);
   launcherContent.append(card, compact);
   launcher.append(launcherContent);
   try {
@@ -130,7 +142,7 @@
   } catch (error) {
     console.debug('Pixel Lab chat could not read launcher preference', error.name);
   }
-  const openButtons = [cardOpen, compact, voice];
+  const openButtons = [cardOpen, compact];
   for (const opener of openButtons) {
     opener.setAttribute('aria-haspopup', 'dialog');
     opener.setAttribute('aria-controls', 'pl-chat-panel');
@@ -141,12 +153,21 @@
   dialog.setAttribute('aria-labelledby', 'pl-chat-title');
   const header = element('header', 'pl-chat-header');
   const mark = element('span', 'pl-chat-mark');
-  mark.append(icon('chat'));
-  const title = element('h2', '', ui.title);
+  mark.append(logo());
+  const heading = element('div', 'pl-chat-heading');
+  const title = element('h2', '', 'Pixo');
   title.id = 'pl-chat-title';
+  const subtitle = element('p', '', ui.title);
+  subtitle.id = 'pl-chat-subtitle';
+  dialog.setAttribute('aria-describedby', subtitle.id);
+  heading.append(title, subtitle);
   const close = button('pl-chat-close', ui.close, 'close');
-  header.append(mark, title, close);
+  header.append(mark, heading, close);
 
+  const welcome = element('div', 'pl-chat-welcome');
+  const welcomeMark = element('span', 'pl-chat-welcome-mark');
+  welcomeMark.append(logo());
+  welcome.append(welcomeMark, element('h3', '', ui.greeting), element('p', '', ui.welcome));
   const log = element('div', 'pl-chat-log');
   log.setAttribute('role', 'log');
   log.setAttribute('aria-label', ui.log);
@@ -165,9 +186,13 @@
   send.disabled = true;
   const note = element('p', 'pl-chat-note', ui.note);
   note.id = 'pl-chat-note';
-  composer.append(input, send);
-  form.append(composer, note);
-  dialog.append(header, log, status, form);
+  const actions = element('div', 'pl-chat-actions');
+  const voice = script.dataset.voice === '1' ? button('pl-chat-mic', ui.voice, 'mic') : null;
+  if (voice) actions.append(voice);
+  actions.append(send);
+  composer.append(input, actions);
+  form.append(composer, note, element('p', 'pl-chat-credit', 'Powered by Pixel Lab Soft'));
+  dialog.append(header, welcome, log, status, form);
   root.append(launcher, dialog);
   document.head.append(stylesheet);
   document.body.append(root);
@@ -175,8 +200,14 @@
   let history = loadHistory();
   let pending = false;
 
-  function appendMessage({ role, text }) {
-    const bubble = element('div', 'pl-chat-bubble pl-chat-' + role);
+  function showWelcome(show) {
+    welcome.hidden = !show;
+    log.hidden = show;
+  }
+
+  function appendMessage({ role, text }, animate = false) {
+    const bubble = element('div', 'pl-chat-message pl-chat-' + role);
+    if (animate) bubble.classList.add('pl-chat-reply');
     const sender = element('span', 'pl-chat-sender', (role === 'user' ? ui.you : ui.title) + ': ');
     const content = element('span');
     content.dir = 'auto';
@@ -188,7 +219,7 @@
     return bubble;
   }
 
-  appendMessage({ role: 'model', text: ui.greeting });
+  showWelcome(!history.length);
   history.forEach(appendMessage);
 
   collapse.addEventListener('click', () => {
@@ -228,16 +259,66 @@
     }
   });
 
+  if (voice) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+    let listening = false;
+    function setListening(active) {
+      listening = active;
+      voice.setAttribute('aria-label', active ? ui.stopVoice : ui.voice);
+      voice.title = active ? ui.stopVoice : ui.voice;
+      voice.classList.toggle('is-listening', active);
+    }
+    if (recognition) {
+      recognition.lang = lang === 'bg' ? 'bg-BG' : (document.documentElement.lang || 'en');
+      recognition.onresult = event => {
+        if (!dialog.open || pending) return;
+        const transcript = event.results[0][0].transcript.trim();
+        input.value = [input.value.trim(), transcript].filter(Boolean).join(' ').slice(0, maxChars);
+        input.dispatchEvent(new Event('input'));
+        input.focus();
+      };
+      recognition.onend = () => setListening(false);
+      recognition.onerror = event => {
+        if (dialog.open && !pending && event.error !== 'aborted') status.textContent = ui.voiceError;
+      };
+      dialog.addEventListener('close', () => {
+        if (listening) recognition.abort();
+      });
+    }
+    voice.addEventListener('click', () => {
+      if (!recognition) {
+        status.textContent = ui.voiceError;
+        return;
+      }
+      if (listening) {
+        recognition.stop();
+        return;
+      }
+      try {
+        status.textContent = '';
+        recognition.start();
+        setListening(true);
+      } catch {
+        status.textContent = ui.voiceError;
+      }
+    });
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const text = input.value.trim();
     if (pending || !text) return;
     const user = { role: 'user', text };
+    showWelcome(false);
     const bubble = appendMessage(user);
     input.value = '';
     pending = true;
     send.disabled = true;
-    status.textContent = ui.typing;
+    if (voice) voice.disabled = true;
+    const thinkingMark = element('span', 'pl-chat-thinking');
+    thinkingMark.append(logo());
+    status.replaceChildren(thinkingMark, ui.typing);
     let errorMessage = ui.error;
     try {
       const messages = [...history.slice(-(maxMessages - 2)), user].map(message => ({
@@ -255,7 +336,7 @@
       const answer = await response.json();
       if (typeof answer.text !== 'string' || !answer.text.trim()) throw new Error('Empty answer');
       const model = { role: 'model', text: answer.text };
-      appendMessage(model);
+      appendMessage(model, true);
       history = [...history, user, model].slice(-maxMessages);
       try {
         sessionStorage.setItem(storageKey, JSON.stringify(history));
@@ -266,11 +347,13 @@
     } catch (error) {
       console.warn('Pixel Lab chat request failed', error.message);
       bubble.remove();
+      showWelcome(!history.length);
       if (!input.value) input.value = text;
       status.replaceChildren();
       addLinks(status, errorMessage);
     } finally {
       pending = false;
+      if (voice) voice.disabled = false;
       send.disabled = !input.value.trim();
       log.scrollTop = log.scrollHeight;
     }
