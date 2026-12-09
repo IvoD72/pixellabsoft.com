@@ -12,6 +12,13 @@
  */
 
 export const SHOTS = {
+  'pixel-food': {
+    kind: 'phone', w: 520, h: 1125, one: true,
+    alt: {
+      bg: 'Екран на Pixel Food: менюто на заведението с категории, най-поръчвани ястия и цени.',
+      en: 'Pixel Food screen: a restaurant menu with categories, most ordered dishes and prices.',
+    },
+  },
   konspekt: {
     kind: 'phone', w: 520, h: 1125,
     alt: {

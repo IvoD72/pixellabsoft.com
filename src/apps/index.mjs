@@ -15,4 +15,5 @@ import photopick from './photopick.mjs';
 import pixelFood from './pixel-food.mjs';
 
 // Първо тези, които са в магазините; после тестваните и идващите.
-export const APPS = [sroko, glagoli, lingbolt, sortis, photopick, pixelFood, konspekt, calvio];
+// Order = homepage order (Ivo 09.12.2026: Pixel Food and Pixo on top, Sroko is not a priority).
+export const APPS = [pixelFood, glagoli, lingbolt, sortis, photopick, sroko, konspekt, calvio];

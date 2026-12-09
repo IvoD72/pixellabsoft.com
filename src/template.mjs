@@ -658,7 +658,7 @@ const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
  * двете следващи → „още в лабораторията“ → тъмна лента „за нас“.
  * Само истински екрани, икони и статуси.
  */
-const FEATURED = 'sroko';
+const FEATURED = 'pixel-food';
 // Every released app gets a medium section; only unreleased ones (testing / soon) go to „Още в лабораторията“
 // (Ivo 09.12.2026: „защо тук надолу ги няма всички приложения?“). Order follows APPS.
 const RELEASED = a => a.status === 'store' || a.status === 'windows';
@@ -680,7 +680,7 @@ export function homeBody({ lang, apps }) {
   const by = slug => apps.find(a => a.slug === slug);
   const note = (a, cls) => a.note ? `<span class="note ${cls}">${esc(a.note[lang])}${SQUIGGLE}</span>` : '';
 
-  const heroApps = ['konspekt', 'glagoli', 'sroko'].map(by).filter(Boolean);
+  const heroApps = ['glagoli', 'pixel-food', 'sroko'].map(by).filter(Boolean); // centre = c2, the most visible
   const compo = heroApps.map((a, i) =>
     mock(a, lang).replace('class="mockwrap"', `class="mockwrap c${i + 1}"`) + note(a, `n${i + 1}`)).join('\n');
 
@@ -705,24 +705,24 @@ export function homeBody({ lang, apps }) {
 </section>` : '';
 
   const MEDIUM = apps.filter(a => a.slug !== FEATURED && RELEASED(a)).map(a => a.slug);
-  const medium = MEDIUM.map(by).filter(Boolean).map((a, i) => `<section class="mid" id="${a.slug}" style="--c:${a.color}">
-  <div class="txt">
-    <div class="head"><span class="num">0${i + 2}</span>${tile(a)}<b>${esc(imeto(a, lang))}</b>${pill(lang, a)}</div>
-    <h3>${esc(a.tagline[lang])}</h3>
-    <p>${esc(a.short?.[lang] ?? '')}</p>
-    <div class="actions">${storeButtons(lang, a)}<a class="more" href="${href(lang, a.slug + '/')}">${esc(t.more)}${ARROW}</a></div>
-  </div>
-  <div class="visual">${mock(a, lang)}</div>
-</section>`).join('\n') + (lang === 'bg' ? `
+  const medium = (lang === 'bg' ? `
 <section class="mid pixo" id="pixo" style="--c:#2A4BD7">
   <div class="txt">
-    <div class="head"><span class="num">0${MEDIUM.length + 2}</span><span class="tile img"><img src="/assets/pixo-logo.png" alt="" width="128" height="128"></span><b>Pixo</b><span class="pill store">За сайтове</span></div>
+    <div class="head"><span class="num">02</span><span class="tile img"><img src="/assets/pixo-logo.png" alt="" width="128" height="128"></span><b>Pixo</b><span class="pill store">За сайтове</span></div>
     <h3>Отговаря на посетителите на сайта Ви — денонощно.</h3>
     <p>AI асистент за сайта на общини и фирми: отговаря по информацията от сайта и дава линк към източника.</p>
     <div class="actions"><a class="more" href="/pixo/">${esc(t.more)}${ARROW}</a></div>
   </div>
   <div class="visual"><img class="pixo-shot" src="/assets/video/pixo.jpg" alt="" width="420" height="236"></div>
-</section>` : '');
+</section>` : '') + MEDIUM.map(by).filter(Boolean).map((a, i) => `<section class="mid" id="${a.slug}" style="--c:${a.color}">
+  <div class="txt">
+    <div class="head"><span class="num">0${i + (lang === 'bg' ? 3 : 2)}</span>${tile(a)}<b>${esc(imeto(a, lang))}</b>${pill(lang, a)}</div>
+    <h3>${esc(a.tagline[lang])}</h3>
+    <p>${esc(a.short?.[lang] ?? '')}</p>
+    <div class="actions">${storeButtons(lang, a)}<a class="more" href="${href(lang, a.slug + '/')}">${esc(t.more)}${ARROW}</a></div>
+  </div>
+  <div class="visual">${mock(a, lang)}</div>
+</section>`).join('\n');
 
   const also = apps.filter(a => a.slug !== FEATURED && !RELEASED(a)).map(a => `<a class="small" id="${a.slug}" href="${href(lang, a.slug + '/')}" style="--c:${a.color}">
   <div>
@@ -749,8 +749,9 @@ ${compo}
 </section>
 <section class="grid-head" id="apps"><div><h2>${esc(t.gridTitle)}</h2><p>${esc(t.gridLead)}</p></div></section>
 <div class="bento">
-${apps.map(card).join('\n')}
+${apps.slice(0, 1).map(card).join('\n')}
 ${lang === 'bg' ? PIXO_CARD : ''}
+${apps.slice(1).map(card).join('\n')}
 </div>
 ${featured}
 <div class="mids">
