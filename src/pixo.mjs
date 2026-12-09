@@ -1,17 +1,12 @@
 /**
  * Pixo — AI асистентът за сайтове на общини и фирми — /pixo/ (само bg; пишем на общини и фирми в България).
  * Ivo, 09.12.2026: „добави секция на сайта за чат бота“ + „качи и промо видеото ни за бота“.
- * Текстовете следват одобрените писма и оферти (Obsidian „Pixo — материали за Коде“); цените са тези от писмата.
+ * Текстовете следват одобрените писма и оферти (Obsidian „Pixo — материали за Коде“).
+ * Цени на страницата няма (Иво, 09.12.2026): „Цена по договаряне“ — цените са в писмата и офертите.
  * Видеото: src/assets/video/pixo.mp4 (компресирано копие на pixo-marketing/video/out/pixo-16x9.mp4).
  */
 import { esc } from './template.mjs';
 import { SUPPORT_EMAIL } from './site.mjs';
-
-/** The only place the Pixo prices on the site live — the same as in the letters of 08.12.2026 (euro, excl. VAT). */
-export const PIXO_PRICES = {
-  obshtini: { setup: '490 €', monthly: '149 €' },
-  firmi: { setup: '199 €', monthly: '49,99 €' },
-};
 
 const T = {
   title: 'Pixo — AI асистент за сайта на общини и фирми',
@@ -48,10 +43,7 @@ const T = {
     name: 'За фирми',
     text: 'Хотели, клиники, магазини и сервизи: Pixo отговаря за услуги, цени, работно време и условия, а когато въпросът изисква служител, насочва клиента към Вас.',
   },
-  from: 'от',
-  setup: 'еднократно',
-  monthly: 'на месец',
-  vat: 'Цените са без ДДС.',
+  price: 'Цена по договаряне',
   cta: 'Искате Pixo на Вашия сайт?',
   ctaLead: 'Пишете ни и ще го настроим по една страница от Вашия сайт, за да видите как отговаря.',
 };
@@ -69,8 +61,7 @@ const CSS = `<style>
 .px .box span { color: var(--muted); }
 .px .plan h3 { margin: 0 0 6px; font-size: 21px; }
 .px .plan p { color: var(--muted); margin: 0 0 12px; }
-.px .plan .big { font-size: 26px; font-weight: 800; margin: 2px 0; }
-.px .plan .big small { font-size: 15px; font-weight: 600; color: var(--muted); }
+.px .plan .big { font-size: 20px; font-weight: 800; margin: 2px 0; }
 .px .fine { color: var(--muted); font-size: 15px; }
 .px .cta { margin: 40px 0 20px; padding: 26px; border-radius: 22px; background: #0b1430; color: #fff; }
 .px .cta p { color: #c9cde3; }
@@ -81,11 +72,10 @@ export function pixoText() {
   return T;
 }
 
-const plan = (p, price) => `<div class="box plan">
+const plan = p => `<div class="box plan">
     <h3>${esc(p.name)}</h3>
     <p>${esc(p.text)}</p>
-    <div class="big">${esc(T.from)} ${esc(price.setup)} <small>${esc(T.setup)}</small></div>
-    <div class="big">+ ${esc(price.monthly)} <small>${esc(T.monthly)}</small></div>
+    <div class="big">${esc(T.price)}</div>
     ${p.note ? `<p class="fine" style="margin-top:10px">${esc(p.note)}</p>` : ''}
   </div>`;
 
@@ -104,8 +94,7 @@ export function pixoBody() {
   <h2>${esc(T.how)}</h2>
   <div class="g2">${T.steps.map(([b, s], i) => `<div class="box"><b>${i + 1}. ${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
   <h2 id="cena">${esc(T.forWho)}</h2>
-  <div class="g2">${plan(T.obshtini, PIXO_PRICES.obshtini)}${plan(T.firmi, PIXO_PRICES.firmi)}</div>
-  <p class="fine">${esc(T.vat)}</p>
+  <div class="g2">${plan(T.obshtini)}${plan(T.firmi)}</div>
   <div class="cta">
     <h2 style="margin-top:0">${esc(T.cta)}</h2>
     <p>${esc(T.ctaLead)}</p>
