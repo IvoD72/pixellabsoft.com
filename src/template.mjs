@@ -393,7 +393,7 @@ export function tile(app, cls = '') {
 
 function pill(lang, app, short = false) {
   const t = STRINGS[lang];
-  const label = { store: t.statusStore, windows: short ? 'Windows' : t.statusWindows, testing: t.statusTesting }[app.status] ?? t.statusSoon;
+  const label = { store: t.statusStore, windows: short ? 'Windows' : t.statusWindows, testing: t.statusTesting, dev: t.statusDev }[app.status] ?? t.statusSoon;
   const ok = app.status === 'store' || app.status === 'windows';
   return `<span class="pill${ok ? ' store' : ''}">${esc(label)}</span>`;
 }
