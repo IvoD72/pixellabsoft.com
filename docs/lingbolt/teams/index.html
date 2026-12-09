@@ -257,6 +257,10 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 .compo2 .c1 { transform: translate(-128%, -46%) rotate(-7deg) scale(.88); z-index: 1; }
 .compo2 .c2 { transform: translate(-50%, -54%); z-index: 3; }
 .compo2 .c3 { transform: translate(28%, -46%) rotate(7deg) scale(.88); z-index: 2; }
+.compo2 .mockwrap:has(.window) { width: 340px; }
+.compo2 .c1:has(.window) { transform: translate(-88%, -100%) rotate(-4deg); }
+.compo2 .c3:has(.window) { transform: translate(-14%, -28%) rotate(4deg); }
+@media (max-width: 560px) { .compo2 .mockwrap:has(.window) { width: 250px; } }
 .note { position: absolute; z-index: 4; font-family: "Caveat", cursive; font-size: 25px; line-height: 1; color: #2b3550; white-space: nowrap; pointer-events: none; }
 .note .sq { position: absolute; width: 46px; height: 32px; color: #8a93a8; }
 .compo2 .n1 { left: -2%; bottom: 3%; } .compo2 .n1 .sq { left: 70px; top: -34px; transform: scaleY(-1) rotate(10deg); }

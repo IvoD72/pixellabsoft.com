@@ -257,6 +257,10 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 .compo2 .c1 { transform: translate(-128%, -46%) rotate(-7deg) scale(.88); z-index: 1; }
 .compo2 .c2 { transform: translate(-50%, -54%); z-index: 3; }
 .compo2 .c3 { transform: translate(28%, -46%) rotate(7deg) scale(.88); z-index: 2; }
+.compo2 .mockwrap:has(.window) { width: 340px; }
+.compo2 .c1:has(.window) { transform: translate(-88%, -100%) rotate(-4deg); }
+.compo2 .c3:has(.window) { transform: translate(-14%, -28%) rotate(4deg); }
+@media (max-width: 560px) { .compo2 .mockwrap:has(.window) { width: 250px; } }
 .note { position: absolute; z-index: 4; font-family: "Caveat", cursive; font-size: 25px; line-height: 1; color: #2b3550; white-space: nowrap; pointer-events: none; }
 .note .sq { position: absolute; width: 46px; height: 32px; color: #8a93a8; }
 .compo2 .n1 { left: -2%; bottom: 3%; } .compo2 .n1 .sq { left: 70px; top: -34px; transform: scaleY(-1) rotate(10deg); }
@@ -396,9 +400,9 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
     <div class="ctas"><a class="btn dark" href="#apps">See the apps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="btn" href="/en/support/">Contact us</a></div>
   </div>
   <div class="compo2" aria-hidden="true">
-<div class="mockwrap c1" style="--c:#8b6cf6"><div class="device phone"><div class="screen" style="aspect-ratio:520 / 1125"><img src="/assets/glagoli-en.webp" alt="Glagoli screen: the book is read aloud, with a “Pause and ask” button below." width="520" height="1125" loading="lazy" decoding="async"></div></div></div><span class="note n1">anything written, read aloud<svg class="sq" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 2 30 10 38 26"/><path d="M34 30l8 3 1-9"/></svg></span>
+<div class="mockwrap c1" style="--c:#0ea5e9"><div class="device window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/sortis.webp" alt="Sortis screen: the dashboard with purchases, sales, VAT and the documents to check." width="1280" height="800" loading="lazy" decoding="async"></div></div><span class="note n1">invoices in seconds<svg class="sq" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 2 30 10 38 26"/><path d="M34 30l8 3 1-9"/></svg></span>
 <div class="mockwrap c2" style="--c:#1f5bff"><div class="device phone"><div class="screen" style="aspect-ratio:520 / 1125"><img src="/assets/pixel-food.webp" alt="Pixel Food screen: a restaurant menu with categories, most ordered dishes and prices." width="520" height="1125" loading="lazy" decoding="async"></div></div></div><span class="note n2">order, pick up ready<svg class="sq" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 2 30 10 38 26"/><path d="M34 30l8 3 1-9"/></svg></span>
-<div class="mockwrap c3" style="--c:#4D64FA"><div class="device phone"><div class="screen" style="aspect-ratio:520 / 1125"><img src="/assets/sroko-en.webp" alt="Sroko screen: two vehicles with the days left on the vignette, roadworthiness test, insurance and licence." width="520" height="1125" loading="lazy" decoding="async"></div></div></div><span class="note n3">never miss a deadline<svg class="sq" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 2 30 10 38 26"/><path d="M34 30l8 3 1-9"/></svg></span>
+<div class="mockwrap c3" style="--c:#2F54FF"><div class="device window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/lingbolt.webp" alt="Lingbolt in Google Chat: a selected English message and the card with its Bulgarian translation, with “Copy” and “Listen” buttons." width="1280" height="749" loading="lazy" decoding="async"></div></div><span class="note n3">translation in a flash<svg class="sq" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 2 30 10 38 26"/><path d="M34 30l8 3 1-9"/></svg></span>
   </div>
 </section>
 <section class="grid-head" id="apps"><div><h2>Six apps, six specific jobs.</h2><p>Each one is built around one clear task — simple to understand, easy to use.</p></div></section>
