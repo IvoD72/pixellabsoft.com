@@ -316,6 +316,9 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 .mid h3 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.03em; line-height: 1.12; margin-bottom: 12px; }
 .mid p { color: var(--muted); font-size: 16px; }
 .mid .actions { gap: 10px; }
+.mid.pixo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mid.pixo .visual { min-width: 0; }
+.mid.pixo .pixo-shot { display: block; width: 100%; height: auto; border-radius: 16px 16px 0 0; box-shadow: 0 18px 40px -24px rgba(11,20,48,.5); }
 .mid .store-btn { min-width: 0; padding: 8px 14px 8px 12px; }
 .mid .visual { height: 340px; overflow: hidden; align-self: end; }
 .mid .device.phone { width: 200px; }
@@ -656,7 +659,9 @@ const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
  * Само истински екрани, икони и статуси.
  */
 const FEATURED = 'sroko';
-const MEDIUM = ['glagoli', 'sortis'];
+// Every released app gets a medium section; only unreleased ones (testing / soon) go to „Още в лабораторията“
+// (Ivo 09.12.2026: „защо тук надолу ги няма всички приложения?“). Order follows APPS.
+const RELEASED = a => a.status === 'store' || a.status === 'windows';
 
 /**
  * Pixo (09.12.2026, Ivo: „няма го тук?“) — not an app with stores and legal pages, so it is a hand-made card in the
@@ -699,6 +704,7 @@ export function homeBody({ lang, apps }) {
   <div class="visual">${mock(f, lang)}${note(f, 'nf')}</div>
 </section>` : '';
 
+  const MEDIUM = apps.filter(a => a.slug !== FEATURED && RELEASED(a)).map(a => a.slug);
   const medium = MEDIUM.map(by).filter(Boolean).map((a, i) => `<section class="mid" id="${a.slug}" style="--c:${a.color}">
   <div class="txt">
     <div class="head"><span class="num">0${i + 2}</span>${tile(a)}<b>${esc(imeto(a, lang))}</b>${pill(lang, a)}</div>
@@ -707,9 +713,18 @@ export function homeBody({ lang, apps }) {
     <div class="actions">${storeButtons(lang, a)}<a class="more" href="${href(lang, a.slug + '/')}">${esc(t.more)}${ARROW}</a></div>
   </div>
   <div class="visual">${mock(a, lang)}</div>
-</section>`).join('\n');
+</section>`).join('\n') + (lang === 'bg' ? `
+<section class="mid pixo" id="pixo" style="--c:#2A4BD7">
+  <div class="txt">
+    <div class="head"><span class="num">0${MEDIUM.length + 2}</span><span class="tile img"><img src="/assets/pixo-logo.png" alt="" width="128" height="128"></span><b>Pixo</b><span class="pill store">За сайтове</span></div>
+    <h3>Отговаря на посетителите на сайта Ви — денонощно.</h3>
+    <p>AI асистент за сайта на общини и фирми: отговаря по информацията от сайта и дава линк към източника.</p>
+    <div class="actions"><a class="more" href="/pixo/">${esc(t.more)}${ARROW}</a></div>
+  </div>
+  <div class="visual"><img class="pixo-shot" src="/assets/video/pixo.jpg" alt="" width="420" height="236"></div>
+</section>` : '');
 
-  const also = apps.filter(a => a.slug !== FEATURED && !MEDIUM.includes(a.slug)).map(a => `<a class="small" id="${a.slug}" href="${href(lang, a.slug + '/')}" style="--c:${a.color}">
+  const also = apps.filter(a => a.slug !== FEATURED && !RELEASED(a)).map(a => `<a class="small" id="${a.slug}" href="${href(lang, a.slug + '/')}" style="--c:${a.color}">
   <div>
     <div class="head">${tile(a)}<b>${esc(imeto(a, lang))}</b>${pill(lang, a)}</div>
     <h3>${esc(a.tagline[lang])}</h3>

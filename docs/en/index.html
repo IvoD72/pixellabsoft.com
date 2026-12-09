@@ -318,6 +318,9 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 .mid h3 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.03em; line-height: 1.12; margin-bottom: 12px; }
 .mid p { color: var(--muted); font-size: 16px; }
 .mid .actions { gap: 10px; }
+.mid.pixo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mid.pixo .visual { min-width: 0; }
+.mid.pixo .pixo-shot { display: block; width: 100%; height: auto; border-radius: 16px 16px 0 0; box-shadow: 0 18px 40px -24px rgba(11,20,48,.5); }
 .mid .store-btn { min-width: 0; padding: 8px 14px 8px 12px; }
 .mid .visual { height: 340px; overflow: hidden; align-self: end; }
 .mid .device.phone { width: 200px; }
@@ -480,45 +483,46 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
   </div>
   <div class="visual"><div class="mockwrap" style="--c:#8b6cf6"><div class="device phone"><div class="screen" style="aspect-ratio:520 / 1125"><img src="/assets/glagoli-en.webp" alt="Glagoli screen: the book is read aloud, with a “Pause and ask” button below." width="520" height="1125" loading="lazy" decoding="async"></div></div></div></div>
 </section>
+<section class="mid" id="lingbolt" style="--c:#2F54FF">
+  <div class="txt">
+    <div class="head"><span class="num">03</span><span class="tile img "><img src="/assets/icon-lingbolt.png" alt="" width="128" height="128"></span><b>Lingbolt</b><span class="pill store">Windows program</span></div>
+    <h3>Write and speak in your language. They understand you in theirs.</h3>
+    <p>Translates text anywhere, your voice in meetings, and writes their minutes. 40 languages.</p>
+    <div class="actions"><a class="store-btn win" href="https://lingbolt-73339647229.europe-west1.run.app/v1/download?lang=en" data-pc="Lingbolt is a program for a Windows computer. Send yourself the link and open it on your computer." data-send="Send me the link" data-copied="Link copied"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg><span>Download for<b>Windows</b></span></a><a class="more" href="/en/lingbolt/">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+  <div class="visual"><div class="mockwrap" style="--c:#2F54FF"><div class="device window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/lingbolt.webp" alt="Lingbolt in Google Chat: a selected English message and the card with its Bulgarian translation, with “Copy” and “Listen” buttons." width="1280" height="749" loading="lazy" decoding="async"></div></div></div>
+</section>
 <section class="mid" id="sortis" style="--c:#0ea5e9">
   <div class="txt">
-    <div class="head"><span class="num">03</span><span class="tile img "><img src="/assets/icon-sortis.png" alt="" width="128" height="128"></span><b>Sortis</b><span class="pill store">Windows program</span></div>
+    <div class="head"><span class="num">04</span><span class="tile img "><img src="/assets/icon-sortis.png" alt="" width="128" height="128"></span><b>Sortis</b><span class="pill store">Windows program</span></div>
     <h3>Invoices entered in seconds.</h3>
     <p>Invoices become a file for Delta, Sigma MAX, Algos, EDIS or Plus Minus.</p>
     <div class="actions"><a class="store-btn win" href="https://sortis.pro" data-pc="Lingbolt is a program for a Windows computer. Send yourself the link and open it on your computer." data-send="Send me the link" data-copied="Link copied"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg><span>Download for<b>Windows</b></span></a><a class="more" href="/en/sortis/">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
   </div>
   <div class="visual"><div class="mockwrap" style="--c:#0ea5e9"><div class="device window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/sortis.webp" alt="Sortis screen: the dashboard with purchases, sales, VAT and the documents to check." width="1280" height="800" loading="lazy" decoding="async"></div></div></div>
 </section>
+<section class="mid" id="photopick" style="--c:#0ea5e9">
+  <div class="txt">
+    <div class="head"><span class="num">05</span><span class="tile img "><img src="/assets/icon-photopick.png" alt="" width="128" height="128"></span><b>PhotoPick</b><span class="pill store">Windows program</span></div>
+    <h3>Your phone photos. Only the ones you want.</h3>
+    <p>Copies only the phone photos you pick to your PC — iPhone or Android.</p>
+    <div class="actions"><a class="store-btn win" href="https://github.com/IvoD72/pixellabsoft.com/releases/download/photopick/PhotoPick-Setup.exe" data-pc="Lingbolt is a program for a Windows computer. Send yourself the link and open it on your computer." data-send="Send me the link" data-copied="Link copied"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg><span>Download for<b>Windows</b></span></a><a class="more" href="/en/photopick/">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+  <div class="visual"><div class="mockwrap" style="--c:#0ea5e9"><div class="device window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/photopick-en.webp" alt="The PhotoPick window: the photos of the last 7 days, four of them picked, “Folders by place and date” and a “Download 4” button." width="1180" height="769" loading="lazy" decoding="async"></div></div></div>
+</section>
+<section class="mid" id="pixel-food" style="--c:#1f5bff">
+  <div class="txt">
+    <div class="head"><span class="num">06</span><span class="tile img "><img src="/assets/icon-pixel-food.png" alt="" width="128" height="128"></span><b>Pixel Food</b><span class="pill store">Available</span></div>
+    <h3>Pick-up food from your local places.</h3>
+    <p>Order ahead from local restaurants and pick up your food ready.</p>
+    <div class="actions"><a class="store-btn" href="https://apps.apple.com/app/pixel-food/id6839958001"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.32-3.55zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.58-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg><span>Download on the<b>App Store</b></span></a>
+<a class="store-btn" href="https://play.google.com/store/apps/details?id=com.pixellabsoft.pixelfood"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d17a" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7z"/><path fill="#ffd23f" d="m16 15.1-3.1-3.1L16 8.9l3.7 2.1c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff4d5e" d="M16 15.1 12.9 12l-9.3 9.7c.4.4 1 .4 1.7 0z"/><path fill="#3aa0ff" d="M16 8.9 5.3 2.3c-.7-.4-1.3-.4-1.7 0l9.3 9.7z"/></svg><span>Get it on<b>Google Play</b></span></a><a class="more" href="/en/pixel-food/">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+  <div class="visual"></div>
+</section>
 </div>
 <section class="also-head"><h2>Also in the lab</h2><p>These are not in the stores yet — we are working on them.</p></section>
 <div class="alsos">
-<a class="small" id="lingbolt" href="/en/lingbolt/" style="--c:#2F54FF">
-  <div>
-    <div class="head"><span class="tile img "><img src="/assets/icon-lingbolt.png" alt="" width="128" height="128"></span><b>Lingbolt</b><span class="pill store">Windows program</span></div>
-    <h3>Write and speak in your language. They understand you in theirs.</h3>
-    <p>Translates text anywhere, your voice in meetings, and writes their minutes. 40 languages.</p>
-    <span class="go">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-  </div>
-  <span class="peek"><div class="mockwrap" style="--c:#2F54FF"><div class="device window narrow"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/lingbolt-peek.webp" alt="Lingbolt in Google Chat: a selected English message and the card with its Bulgarian translation, with “Copy” and “Listen” buttons." width="410" height="260" loading="lazy" decoding="async"></div></div></span>
-</a>
-<a class="small" id="photopick" href="/en/photopick/" style="--c:#0ea5e9">
-  <div>
-    <div class="head"><span class="tile img "><img src="/assets/icon-photopick.png" alt="" width="128" height="128"></span><b>PhotoPick</b><span class="pill store">Windows program</span></div>
-    <h3>Your phone photos. Only the ones you want.</h3>
-    <p>Copies only the phone photos you pick to your PC — iPhone or Android.</p>
-    <span class="go">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-  </div>
-  <span class="peek"><div class="mockwrap" style="--c:#0ea5e9"><div class="device window"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/photopick-en.webp" alt="The PhotoPick window: the photos of the last 7 days, four of them picked, “Folders by place and date” and a “Download 4” button." width="1180" height="769" loading="lazy" decoding="async"></div></div></span>
-</a>
-<a class="small" id="pixel-food" href="/en/pixel-food/" style="--c:#1f5bff">
-  <div>
-    <div class="head"><span class="tile img "><img src="/assets/icon-pixel-food.png" alt="" width="128" height="128"></span><b>Pixel Food</b><span class="pill store">Available</span></div>
-    <h3>Pick-up food from your local places.</h3>
-    <p>Order ahead from local restaurants and pick up your food ready.</p>
-    <span class="go">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-  </div>
-  <span class="peek"><span class="tile img bigicon"><img src="/assets/icon-pixel-food.png" alt="" width="128" height="128"></span></span>
-</a>
 <a class="small" id="konspekt" href="/en/konspekt/" style="--c:#f0432f">
   <div>
     <div class="head"><span class="tile img "><img src="/assets/icon-konspekt.png" alt="" width="128" height="128"></span><b>Konspekt</b><span class="pill">In testing</span></div>
