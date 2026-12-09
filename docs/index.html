@@ -290,6 +290,8 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 .bcard .peek .device.window { width: 340px; }
 .bcard .peek .mockwrap:has(.narrow) { width: 200px; margin-bottom: 195px; transform: none; }
 .bcard .peek .device.window.narrow { width: 200px; }
+.bcard.pixo .peek { width: 250px; }
+.bcard .peek .pixo-peek { display: block; width: 100%; max-width: none; height: auto; border-radius: 14px; margin-bottom: 215px; box-shadow: 0 18px 40px -24px rgba(11,20,48,.5); }
 .bcard .peek .tile.bigicon { width: 110px; height: 110px; border-radius: 30px; margin-bottom: 210px; }
 .bcard .go { position: absolute; left: 18px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 18px -10px rgba(11,20,48,.4); }
 .bcard .go svg { width: 15px; height: 15px; color: var(--c); }
@@ -396,7 +398,7 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 <div class="mockwrap c3" style="--c:#4D64FA"><div class="device phone"><div class="screen" style="aspect-ratio:520 / 1125"><img src="/assets/sroko-bg.webp" alt="Екран на Сроко: два автомобила с оставащите дни за винетката, ГТП, гражданската и книжката." width="520" height="1125" loading="lazy" decoding="async"></div></div></div><span class="note n3">не изпускай срок!<svg class="sq" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 2 30 10 38 26"/><path d="M34 30l8 3 1-9"/></svg></span>
   </div>
 </section>
-<section class="grid-head" id="apps"><div><h2>Шест приложения, шест конкретни задачи.</h2><p>Всяко е създадено за една конкретна задача и се ползва лесно и разбираемо.</p></div></section>
+<section class="grid-head" id="apps"><div><h2>Девет продукта, девет конкретни задачи.</h2><p>Всяко е създадено за една конкретна задача и се ползва лесно и разбираемо.</p></div></section>
 <div class="bento">
 <a class="bcard" href="/sroko/" style="--c:#4D64FA">
   <div class="row"><span class="tile img "><img src="/assets/icon-sroko.png" alt="" width="128" height="128"></span><span class="pill store">Наличен</span></div>
@@ -452,6 +454,13 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
   <b>Calvio</b>
   <p>Вдига телефона на бизнеса, когато ти не можеш.</p>
   <span class="peek"></span>
+  <span class="go">Виж повече<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+</a>
+<a class="bcard pixo" href="/pixo/" style="--c:#2A4BD7">
+  <div class="row"><span class="tile img"><img src="/assets/pixo-logo.png" alt="" width="128" height="128"></span><span class="pill store">За сайтове</span></div>
+  <b>Pixo</b>
+  <p>Отговаря на въпросите на посетителите на сайта Ви, денонощно.</p>
+  <span class="peek"><img class="pixo-peek" src="/assets/video/pixo.jpg" alt="" width="340" height="191"></span>
   <span class="go">Виж повече<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
 </a>
 </div>

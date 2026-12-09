@@ -288,6 +288,8 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 .bcard .peek .device.window { width: 340px; }
 .bcard .peek .mockwrap:has(.narrow) { width: 200px; margin-bottom: 195px; transform: none; }
 .bcard .peek .device.window.narrow { width: 200px; }
+.bcard.pixo .peek { width: 250px; }
+.bcard .peek .pixo-peek { display: block; width: 100%; max-width: none; height: auto; border-radius: 14px; margin-bottom: 215px; box-shadow: 0 18px 40px -24px rgba(11,20,48,.5); }
 .bcard .peek .tile.bigicon { width: 110px; height: 110px; border-radius: 30px; margin-bottom: 210px; }
 .bcard .go { position: absolute; left: 18px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 18px -10px rgba(11,20,48,.4); }
 .bcard .go svg { width: 15px; height: 15px; color: var(--c); }
@@ -656,6 +658,18 @@ const CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
 const FEATURED = 'sroko';
 const MEDIUM = ['glagoli', 'sortis'];
 
+/**
+ * Pixo (09.12.2026, Ivo: „няма го тук?“) — not an app with stores and legal pages, so it is a hand-made card in the
+ * grid that links to its own page /pixo/ (src/pixo.mjs). Only on the Bulgarian home page; the page is bg only.
+ */
+const PIXO_CARD = `<a class="bcard pixo" href="/pixo/" style="--c:#2A4BD7">
+  <div class="row"><span class="tile img"><img src="/assets/pixo-logo.png" alt="" width="128" height="128"></span><span class="pill store">За сайтове</span></div>
+  <b>Pixo</b>
+  <p>Отговаря на въпросите на посетителите на сайта Ви, денонощно.</p>
+  <span class="peek"><img class="pixo-peek" src="/assets/video/pixo.jpg" alt="" width="340" height="191"></span>
+  <span class="go">Виж повече${ARROW}</span>
+</a>`;
+
 export function homeBody({ lang, apps }) {
   const t = STRINGS[lang];
   const by = slug => apps.find(a => a.slug === slug);
@@ -721,6 +735,7 @@ ${compo}
 <section class="grid-head" id="apps"><div><h2>${esc(t.gridTitle)}</h2><p>${esc(t.gridLead)}</p></div></section>
 <div class="bento">
 ${apps.map(card).join('\n')}
+${lang === 'bg' ? PIXO_CARD : ''}
 </div>
 ${featured}
 <div class="mids">
