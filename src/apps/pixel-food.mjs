@@ -24,9 +24,9 @@ export default {
   iconImg: '/assets/icon-pixel-food.png',
   icon: '<path d="M7 4h7a5 5 0 0 1 0 10h-4v6H7z"/><path d="M3 3h2v2H3zM5 6h2v2H5z"/>',
   name: 'Pixel Food',
-  status: 'testing', // 'testing' | 'store' | 'soon'
-  appStore: null,     // линкът идва след одобрението
-  playStore: null,
+  status: 'store', // 'testing' | 'store' | 'soon'
+  appStore: 'https://apps.apple.com/app/pixel-food/id6839958001',
+  playStore: 'https://play.google.com/store/apps/details?id=com.pixellabsoft.pixelfood',
   features: {
     bg: ['QR кодът отваря менюто', 'Кухнята казва часа', 'Известие, когато е готово', 'Плащаш на място'],
     en: ['The QR code opens the menu', 'The kitchen gives the time', 'A notification when it is ready', 'Pay at the venue'],
