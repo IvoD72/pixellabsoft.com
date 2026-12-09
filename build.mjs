@@ -5,6 +5,7 @@ import { LINGBOLT_LANGS } from './src/i18n/langs.mjs';
 import { SHOTS } from './src/mocks.mjs';
 import { COMPANY, DOMAIN, LANGS, STRINGS, SUPPORT_EMAIL } from './src/site.mjs';
 import { restorantiBody, restorantiText } from './src/restoranti.mjs';
+import { pixoBody, pixoText } from './src/pixo.mjs';
 import { teamsBody, teamsText } from './src/teams.mjs';
 import { USES, useBody, useLinks, useTranslated } from './src/uses.mjs';
 import { CHAT_SCRIPT, LEGAL_PATH, href, imeto, aboutBand, appBody, homeBody, legalBody, page, supportBody } from './src/template.mjs';
@@ -160,6 +161,14 @@ for (const lang of MORE) {
   await emit('bg', 'restoranti', page({ lang: 'bg', path: 'restoranti/', alt: '', title: `${t.title} — Пиксел Лаб`, description: t.description,
     body: restorantiBody(), image: '/assets/video/pixel-lab-restoranti.jpg' }));
   urls.push(`https://${DOMAIN}/restoranti/`);
+}
+
+// Pixo — AI асистент за сайтове на общини и фирми (09.12.2026) — само bg, в sitemap-а.
+{
+  const t = pixoText();
+  await emit('bg', 'pixo', page({ lang: 'bg', path: 'pixo/', alt: '', title: `${t.title} — Пиксел Лаб`, description: t.description,
+    body: pixoBody(), image: '/assets/video/pixo.jpg' }));
+  urls.push(`https://${DOMAIN}/pixo/`);
 }
 
 // /sroko/get/ — линкът от платената реклама във Facebook: към магазина според
