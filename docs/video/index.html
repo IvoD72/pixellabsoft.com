@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pixo — примерна визуализация</title>
+  <style>
+    body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0b1430,#14265c);color:#fff;font-family:"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;align-items:center}
+    header{display:flex;align-items:center;gap:14px;padding:28px 20px 8px}
+    header img{height:48px}
+    h1{font-size:clamp(20px,3vw,32px);margin:0;font-weight:700}
+    p{color:#bfd0f5;max-width:900px;text-align:center;margin:10px 20px 22px;line-height:1.5;font-size:18px}
+    video{width:min(1100px,94vw);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.4);background:#000}
+    .cta{margin:28px 20px 40px;text-align:center;font-size:18px;line-height:1.7}
+    a{color:#18c3f0}
+  </style>
+</head>
+<body>
+  <header><img src="/assets/pixo-logo.png" alt="Pixo"><h1 id="t">Pixo — AI асистент за сайта на общината</h1></header>
+  <p>Примерна визуализация: как би изглеждал асистентът Pixo на Вашия сайт. Въпросите са реални, а отговорите са взети само от информацията, публикувана на сайта.</p>
+  <video id="v" controls playsinline preload="metadata"></video>
+  <div class="cta">Повече за Pixo: <a href="/pixo/">pixellabsoft.com/pixo</a><br>Пиксел Лаб · support@pixellabsoft.com</div>
+  <script>
+    const NAMES = {
+      asenovgrad: 'Община Асеновград', balchik: 'Община Балчик', belene: 'Община Белене', blagoevgrad: 'Община Благоевград',
+      bozhurishte: 'Община Божурище', batak: 'Община Батак', brezovo: 'Община Брезово', belovo: 'Община Белово',
+      aksakovo: 'Община Аксаково', berkovitsa: 'Община Берковица', antonovo: 'Община Антоново',
+    };
+    const slug = new URLSearchParams(location.search).get('o') || '';
+    if (NAMES[slug]) {
+      document.getElementById('t').textContent = 'Pixo — AI асистент за сайта на ' + NAMES[slug];
+      document.title = 'Pixo — ' + NAMES[slug];
+      document.getElementById('v').src = 'https://storage.googleapis.com/anima-pixellab-2026-pixo-video/' + slug + '.mp4';
+    } else {
+      document.getElementById('v').replaceWith(Object.assign(document.createElement('p'), {textContent: 'Видеото не е намерено.'}));
+    }
+  </script>
+<script defer src="/assets/chat.js" data-api="https://pixel-lab-chat-73339647229.europe-west1.run.app"></script>
+</body>
+</html>
