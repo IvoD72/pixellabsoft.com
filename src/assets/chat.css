@@ -264,4 +264,5 @@
 }
 .pl-chat-logo { display: block; object-fit: contain; }
 .pl-chat-compact .pl-chat-logo { width: 26px; height: 26px; }
+.pl-chat-thinking .pl-chat-logo { width: 22px; height: 22px; }  /* had no size: hotel sites showed the full-size logo while thinking */
 .pl-chat textarea:focus, .pl-chat textarea:focus-visible { outline: none; box-shadow: none; }
