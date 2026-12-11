@@ -6,7 +6,15 @@
   const owner = script?.dataset.owner?.trim();
   if (!api) return;
 
-  const lang = document.documentElement.lang.toLowerCase().split('-')[0];
+  // data-lang wins; otherwise <html lang>, except that many Bulgarian sites ship lang="en" (or none),
+  // so a missing/English lang on a mostly Cyrillic page counts as Bulgarian.
+  const pageLang = document.documentElement.lang.toLowerCase().split('-')[0];
+  const cyrillicPage = () => {
+    const text = (document.title + ' ' + (document.body?.innerText || '').slice(0, 4000)).replace(/[^\p{L}]/gu, '');
+    return text.length > 0 && (text.match(/\p{Script=Cyrillic}/gu) || []).length / text.length > 0.5;
+  };
+  const lang = script?.dataset.lang?.trim().toLowerCase()
+    || ((pageLang === '' || pageLang === 'en') && cyrillicPage() ? 'bg' : pageLang);
   const ui = lang === 'bg' ? {
     title: 'AI асистент на ' + (owner || 'Пиксел\u00a0Лаб'), close: 'Затворете чата',
     greeting: 'Здравейте, аз съм Pixo.', welcome: 'С какво мога да помогна?',
@@ -274,7 +282,7 @@
       voice.classList.toggle('is-listening', active);
     }
     if (recognition) {
-      recognition.lang = lang === 'bg' ? 'bg-BG' : (document.documentElement.lang || 'en');
+      recognition.lang = lang === 'bg' ? 'bg-BG' : (pageLang && pageLang !== 'bg' ? document.documentElement.lang : 'en');
       recognition.onresult = event => {
         if (!dialog.open || pending) return;
         const transcript = event.results[0][0].transcript.trim();
