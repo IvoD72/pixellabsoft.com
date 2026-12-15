@@ -9,10 +9,12 @@
  * картинка, брой модули/листове) стоят във Firestore и в браузъра. Снимки и скици минават през
  * сървъра към Google Gemini API за разчитане и не се пазят при нас; 30 на ден на акаунт.
  * Без плащания (план „free“), без реклами и проследяване. Изтриване на акаунт — с писмо.
+ * Вход с Google (16.12.2026): сървърът проверява ID token и пази само имейла и `sub`; същият имейл
+ * отваря съществуващия акаунт; бутонът на /vhod е Google Identity Services (скрипт от Google).
  * Смени ли се кодът — сменя се и този текст.
  */
 
-const UPDATED = { bg: '15 декември 2026', en: '15 December 2026' };
+const UPDATED = { bg: '16 декември 2026', en: '16 December 2026' };
 
 // The editor's sign-in page. Moves to mebelo.pixellabsoft.com once the domain is mapped.
 export const WEB = 'https://mebelo-166194622802.europe-west1.run.app/vhod';
@@ -74,7 +76,9 @@ export default {
           ['Акаунтът',
             'Пазим имейла ти, името на фирмата (ако го попълниш), датата на регистрация и на последния вход. Паролата пазим само като защитен отпечатък (scrypt) и никой не може да я прочете. Броим грешните опити за вход: след пет поредни опита входът спира за 15 минути.'],
           ['Входът и бисквитката',
-            'При вход браузърът получава бисквитка mebelo_s със случаен ключ, а сървърът пази само отпечатъка му и докога важи. Със „Запомни ме“ тя важи 30 дни, без него — докато затвориш браузъра, но не повече от 12 часа. Други бисквитки няма.'],
+            'При вход браузърът получава бисквитка mebelo_s със случаен ключ, а сървърът пази само отпечатъка му и докога важи. Със „Запомни ме“ тя важи 30 дни, без него — докато затвориш браузъра, но не повече от 12 часа. Други наши бисквитки няма. На страницата за вход бутонът на Google може да ползва бисквитки на Google.'],
+          ['Вход с Google',
+            'Можеш да влезеш и с Google акаунт. Тогава Google ни изпраща имейла ти, потвърждение, че е проверен, уникалния идентификатор на акаунта ти при Google, името и снимката на профила. Пазим само имейла и идентификатора, за да те разпознаваме при вход — без тях не можеш да ползваш акаунта си (чл. 6, ал. 1, б. „б“ от GDPR). Името и снимката не пазим. Паролата ти за Google, контактите и другите данни от акаунта не ги получаваме. Ако вече имаш акаунт в Мебело със същия имейл, входът с Google влиза в него. Имейлът и идентификаторът се пазят, докато акаунтът ти съществува. Бутонът за вход се зарежда от сървърите на Google, които виждат технически данни като IP адреса ти; за това важи политиката за поверителност на Google (policies.google.com/privacy).'],
           ['Проектите',
             'За всеки проект пазим името, клиента (така, както го напишеш), етапа, данните от редактора, малка картинка и броя модули и листове. Копие стои и в браузъра ти, за да работиш без прекъсване. За данните на твоите клиенти в проектите администратор си ти, а ние ги пазим от твое име.'],
           ['Снимките и скиците',
@@ -98,7 +102,9 @@ export default {
           ['Your account',
             'We keep your email, your company name (if you enter it), the date you signed up and your last sign-in. The password is kept only as a protected hash (scrypt) that nobody can read. We count failed sign-ins: after five in a row, signing in stops for 15 minutes.'],
           ['Sign-in and the cookie',
-            'When you sign in, the browser gets a cookie mebelo_s with a random key; the server keeps only its hash and expiry. With “Remember me” it lasts 30 days, without it until you close the browser, at most 12 hours. There are no other cookies.'],
+            'When you sign in, the browser gets a cookie mebelo_s with a random key; the server keeps only its hash and expiry. With “Remember me” it lasts 30 days, without it until you close the browser, at most 12 hours. We set no other cookies. On the sign-in page the Google button may use Google cookies.'],
+          ['Sign in with Google',
+            'You can also sign in with a Google account. Google then sends us your email address, a confirmation that it is verified, the unique identifier of your Google account, and your profile name and picture. We keep only the email and the identifier, to recognise you when you sign in — you cannot use your account without them (Art. 6(1)(b) GDPR). We do not keep the name or the picture. We never receive your Google password, contacts or any other account data. If you already have a Mebelo account with the same email, signing in with Google opens that account. The email and the identifier are kept for as long as your account exists. The sign-in button is loaded from Google\'s servers, which see technical data such as your IP address; Google\'s privacy policy applies to that (policies.google.com/privacy).'],
           ['Projects',
             'For each project we keep the name, the client (as you type it), the stage, the editor data, a small picture and the number of units and sheets. A copy also stays in your browser so you can work without interruption. For your clients’ data in the projects you are the controller and we keep it on your behalf.'],
           ['Pictures and sketches',
