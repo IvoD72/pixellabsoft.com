@@ -55,6 +55,15 @@ export const SHOTS = {
       en: 'The PhotoPick window: the photos of the last 7 days, four of them picked, “Folders by place and date” and a “Download 4” button.',
     },
   },
+  // Mebelo: the real editor (redaktor-plan build) with a kitchen read from a hand sketch, 15.12.2026.
+  mebelo: {
+    kind: 'window', w: 1280, h: 800, one: true,
+    peek: { w: 410, h: 260 },
+    alt: {
+      bg: 'Редакторът на Мебело: ъглова кухня в 3D, разчетена от ръчна скица, с бутони „Плочи“ и „Разкрой и оферта“.',
+      en: 'The Mebelo editor: a corner kitchen in 3D read from a hand sketch, with “Boards” and “Cutting and quote” buttons.',
+    },
+  },
   lingbolt: {
     kind: 'window', w: 1280, h: 749, one: true,
     // On the home cards the whole chat is too small to read, so they show only the translation card.
