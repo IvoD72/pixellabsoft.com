@@ -7,7 +7,9 @@
  * само отпечатък; 30 дни със „Запомни ме“, иначе до затваряне на браузъра (най-много 12 ч);
  * 5 грешни опита → 15 мин. Проектите (име, клиент, статус, данните на редактора, умалена
  * картинка, брой модули/листове) стоят във Firestore и в браузъра. Снимки и скици минават през
- * сървъра към Google Gemini API за разчитане и не се пазят при нас; 30 на ден на акаунт.
+ * сървъра за разчитане и не се пазят при нас; 30 на ден на акаунт. Скиците/чертежите отиват към
+ * избрания в редактора четец (Gemini / Claude / ChatGPT), дръжки и декори — към Gemini; „AI команда“
+ * праща текста и шкафа към Claude API (16.12.2026).
  * Без плащания (план „free“), без реклами и проследяване. Изтриване на акаунт — с писмо.
  * Вход с Google (16.12.2026): сървърът проверява ID token и пази само имейла и `sub`; същият имейл
  * отваря съществуващия акаунт; бутонът на /vhod е Google Identity Services (скрипт от Google).
@@ -82,7 +84,9 @@ export default {
           ['Проектите',
             'За всеки проект пазим името, клиента (така, както го напишеш), етапа, данните от редактора, малка картинка и броя модули и листове. Копие стои и в браузъра ти, за да работиш без прекъсване. За данните на твоите клиенти в проектите администратор си ти, а ние ги пазим от твое име.'],
           ['Снимките и скиците',
-            'Когато качиш скица, чертеж или снимка на дръжка или декор, тя минава през нашия сървър към Google Gemini API (Google), който я разчита и връща мерките. Снимката не се пази при нас; пази се само резултатът, ако го запишеш в проект. На ден могат да се разчетат до 30 снимки на акаунт.'],
+            'Когато качиш скица или чертеж, файлът минава през нашия сървър към услугата за изкуствен интелект, която си избрал в редактора: Google Gemini API (Google), Claude API (Anthropic) или OpenAI API (OpenAI). Услугата разчита размерите и ни ги връща. Снимка на дръжка или декор се разчита от Google Gemini API. Тези доставчици може да обработват снимката извън Европейския съюз, при стандартните договорни клаузи на ЕС в договорите им за обработка на данни. Снимката не се пази при нас; пази се само резултатът, ако го запишеш в проект. На ден могат да се разчетат до 30 снимки на акаунт.'],
+          ['AI командата',
+            'Когато напишеш команда в „AI команда“, текстът ѝ и данните на избрания шкаф (размери, деления, врати) минават през нашия сървър към Claude API (Anthropic), който връща промените. Anthropic може да ги обработва извън Европейския съюз, при същите клаузи. Командата не се пази при нас; пази се само промененият шкаф, ако я приемеш.'],
           ['Къде стоят данните',
             'Акаунтите и проектите се съхраняват в Google Cloud (Firestore и Cloud Run), регион Белгия, Европейски съюз. Техническите записи на сървъра (без пароли и снимки) се пазят до 30 дни.'],
           ['Реклами и плащания',
@@ -108,7 +112,9 @@ export default {
           ['Projects',
             'For each project we keep the name, the client (as you type it), the stage, the editor data, a small picture and the number of units and sheets. A copy also stays in your browser so you can work without interruption. For your clients’ data in the projects you are the controller and we keep it on your behalf.'],
           ['Pictures and sketches',
-            'When you upload a sketch, drawing or a photo of a handle or decor, it goes through our server to the Google Gemini API (Google), which reads it and returns the sizes. We do not keep the picture; only the result is kept, if you save it in a project. Up to 30 pictures per account can be read per day.'],
+            'When you upload a sketch or drawing, the file goes through our server to the AI service you picked in the editor: Google Gemini API (Google), Claude API (Anthropic) or OpenAI API (OpenAI). The service reads the dimensions and sends them back to us. A photo of a handle or decor is read by the Google Gemini API. These providers may process the picture outside the European Union, under the EU Standard Contractual Clauses in their data processing terms. We do not keep the picture; only the result is kept if you save it in a project. Up to 30 pictures per account can be read per day.'],
+          ['The AI command',
+            'When you type a command in “AI command”, its text and the data of the selected cabinet (sizes, divisions, doors) go through our server to the Claude API (Anthropic), which sends back the changes. Anthropic may process them outside the European Union, under the same clauses. We do not keep the command; only the changed cabinet is kept if you accept it.'],
           ['Where the data is',
             'Accounts and projects are in Google Cloud (Firestore and Cloud Run), Belgium region, European Union. Server technical logs (no passwords or pictures) are kept for up to 30 days.'],
           ['Ads and payments',

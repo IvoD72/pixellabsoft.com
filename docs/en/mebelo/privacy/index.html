@@ -405,10 +405,11 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 <li><a href="#s4">Sign in with Google</a></li>
 <li><a href="#s5">Projects</a></li>
 <li><a href="#s6">Pictures and sketches</a></li>
-<li><a href="#s7">Where the data is</a></li>
-<li><a href="#s8">Ads and payments</a></li>
-<li><a href="#s9">How long we keep data</a></li>
-<li><a href="#s10">Your rights</a></li>
+<li><a href="#s7">The AI command</a></li>
+<li><a href="#s8">Where the data is</a></li>
+<li><a href="#s9">Ads and payments</a></li>
+<li><a href="#s10">How long we keep data</a></li>
+<li><a href="#s11">Your rights</a></li>
   </ol></nav>
   <article>
 <h2 id="s1"><small>01</small>Who processes the data</h2>
@@ -422,14 +423,16 @@ footer .fine { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(2
 <h2 id="s5"><small>05</small>Projects</h2>
 <p>For each project we keep the name, the client (as you type it), the stage, the editor data, a small picture and the number of units and sheets. A copy also stays in your browser so you can work without interruption. For your clients’ data in the projects you are the controller and we keep it on your behalf.</p>
 <h2 id="s6"><small>06</small>Pictures and sketches</h2>
-<p>When you upload a sketch, drawing or a photo of a handle or decor, it goes through our server to the Google Gemini API (Google), which reads it and returns the sizes. We do not keep the picture; only the result is kept, if you save it in a project. Up to 30 pictures per account can be read per day.</p>
-<h2 id="s7"><small>07</small>Where the data is</h2>
+<p>When you upload a sketch or drawing, the file goes through our server to the AI service you picked in the editor: Google Gemini API (Google), Claude API (Anthropic) or OpenAI API (OpenAI). The service reads the dimensions and sends them back to us. A photo of a handle or decor is read by the Google Gemini API. These providers may process the picture outside the European Union, under the EU Standard Contractual Clauses in their data processing terms. We do not keep the picture; only the result is kept if you save it in a project. Up to 30 pictures per account can be read per day.</p>
+<h2 id="s7"><small>07</small>The AI command</h2>
+<p>When you type a command in “AI command”, its text and the data of the selected cabinet (sizes, divisions, doors) go through our server to the Claude API (Anthropic), which sends back the changes. Anthropic may process them outside the European Union, under the same clauses. We do not keep the command; only the changed cabinet is kept if you accept it.</p>
+<h2 id="s8"><small>08</small>Where the data is</h2>
 <p>Accounts and projects are in Google Cloud (Firestore and Cloud Run), Belgium region, European Union. Server technical logs (no passwords or pictures) are kept for up to 30 days.</p>
-<h2 id="s8"><small>08</small>Ads and payments</h2>
+<h2 id="s9"><small>09</small>Ads and payments</h2>
 <p>No ads, tracking or analytics. For now Mebelo is free and takes no payments.</p>
-<h2 id="s9"><small>09</small>How long we keep data</h2>
+<h2 id="s10"><small>10</small>How long we keep data</h2>
 <p>As long as your account is active. A deleted project is removed from the server at once. To delete the whole account, write to support@pixellabsoft.com from the account’s email — we delete it within 30 days.</p>
-<h2 id="s10"><small>10</small>Your rights</h2>
+<h2 id="s11"><small>11</small>Your rights</h2>
 <p>You can ask for a copy of your data, a correction or deletion. We reply within 30 days. You can also complain to the Bulgarian Commission for Personal Data Protection (cpdp.bg).</p>
     <div class="links">
       <a href="/en/mebelo/privacy/">Privacy Policy</a>
