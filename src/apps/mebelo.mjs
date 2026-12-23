@@ -18,8 +18,9 @@
 
 const UPDATED = { bg: '16 декември 2026', en: '16 December 2026' };
 
-// The editor's sign-in page. Moves to mebelo.pixellabsoft.com once the domain is mapped.
-export const WEB = 'https://mebelo-166194622802.europe-west1.run.app/vhod';
+// Статичната версия на приложението, качена на нашия сайт (GitHub Pages).
+// Отваря се в нов прозорец от бутона „Пробвай“.
+export const WEB = '/mebelo/app/';
 
 export default {
   slug: 'mebelo',

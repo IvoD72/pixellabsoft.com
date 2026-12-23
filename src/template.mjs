@@ -414,13 +414,13 @@ export function winButton(url, lang) {
 /** Бутоните към магазините и сваляне — едни и същи на началото и на страницата на приложението. */
 function storeButtons(lang, app) {
   const t = STRINGS[lang];
-  const b = (url, icon, small, big) => `<a class="store-btn" href="${url}">${icon}<span>${esc(small)}<b>${esc(big)}</b></span></a>`;
+  const b = (url, icon, small, big, newTab = false) => `<a class="store-btn" href="${url}"${newTab ? ' target="_blank" rel="noopener"' : ''}>${icon}<span>${esc(small)}<b>${esc(big)}</b></span></a>`;
   return [
     app.appStore ? b(app.appStore, APPLE, t.getOn, t.appStore) : '',
     app.playStore ? b(app.playStore, PLAY, t.getOnPlay, t.playStore) : '',
     app.external?.download ? winButton(app.external.download, lang) : '',
-    // Web apps (Mebelo): opens the app's sign-in page in the browser.
-    app.external?.web ? b(app.external.web.url, WEB_ICON, app.external.web.small[lang] ?? app.external.web.small.en, app.external.web.big[lang] ?? app.external.web.big.en) : '',
+    // Web apps (Mebelo): opens the app in a new browser tab, on our own domain.
+    app.external?.web ? b(app.external.web.url, WEB_ICON, app.external.web.small[lang] ?? app.external.web.small.en, app.external.web.big[lang] ?? app.external.web.big.en, true) : '',
   ].filter(Boolean).join('\n');
 }
 
